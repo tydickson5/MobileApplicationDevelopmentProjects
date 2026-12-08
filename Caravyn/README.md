@@ -10,6 +10,9 @@ https://github.com/tydickson5/MobileApplicationDevelopmentProjects/releases/tag/
 ## Notes
 Went for 100 xp. I was permitted to use Supabase for this project because of my previously existing API.
 
+## AI Usage
+I tried to use AI sparingly and only for bugs that I could not fix. I used it to help me create the navigation bar, show the camera in app, learn some features like LaunchEffect and viewModelScope.launch to help with coroutine launch in the view models, and in some of the Supabase auth implementations with auth checks and JWS token uploading to bodies of outgoing requests.
+
 ## Features
 1. Main map screen with MapBox map with GPS use for posting to it (Meaningful GPS use 25xp). Pulls from my custom Caravyn API (https://github.com/tydickson5/caravynbackend) 20xp
 2. Posting with image taken from camera. Ability to add a caption. GPS grabs users location when making post (GPS, Camera use in app 25xp, external API, file storage in Supabase 20xp)
