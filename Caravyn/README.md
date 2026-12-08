@@ -1,7 +1,8 @@
+
 #Caravyn - Ty Dickson (tbf8je)
 
 ##Website
-Website http://localhost:4000/blog/android-development 
+Website https://caravyn.com/blog/android-development
 
 ##APK
 https://github.com/tydickson5/MobileApplicationDevelopmentProjects/releases/tag/v1.0.0/app-release.apk
@@ -20,4 +21,4 @@ Went for 100 xp. I was permitted to use Supabase for this project because of my 
 
 Supabase security rules 
 <img width="1138" height="345" alt="Screenshot 2026-12-08 at 6 07 05 PM" src="https://github.com/user-attachments/assets/f863cf19-f2d0-47a5-a667-53d300aa1716" />
-
+<img width="1140" height="401" alt="Screenshot 2026-12-08 at 6 07 53 PM" src="https://github.com/user-attachments/assets/c478e8fb-64e7-472d-8887-924a644262f6" />
