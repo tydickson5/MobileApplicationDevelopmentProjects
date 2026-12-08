@@ -1,6 +1,6 @@
 package edu.virginia.cs4720.caravyn.Data.Local.entities
 
-import androidx.room3.Entity
+import androidx.room.Entity
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Serializer
 
@@ -8,6 +8,7 @@ import kotlinx.serialization.Serializer
 data class Profile(
     val id: String,
     val username: String,
+    val user_default_view: String,
     val created_at: String
 )
 
@@ -18,7 +19,7 @@ data class Post(
     val caption: String,
     val media_url: String,
     val media_type: String,
-    val longitutde: Double,
+    val longitude: Double,
     val latitude: Double,
     val created_at: String
 )
@@ -27,5 +28,18 @@ data class Post(
 data class ProfileDto(
     val id: String,
     val username: String,
+    val user_default_view: String,
+    val created_at: String
+)
+
+@Serializable
+data class PostDto(
+    val id: String,
+    val user_id: String,
+    val caption: String,
+    val media_url: String,
+    val media_type: String,
+    val longitude: Double,
+    val latitude: Double,
     val created_at: String
 )

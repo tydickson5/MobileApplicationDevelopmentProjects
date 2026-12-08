@@ -1,91 +1,60 @@
 package edu.virginia.cs4720.caravyn
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import edu.virginia.cs4720.caravyn.Data.Remote.SessionManager
+import edu.virginia.cs4720.caravyn.Profile.ThemeMode
+import edu.virginia.cs4720.caravyn.Profile.ThemeSettings
+import edu.virginia.cs4720.caravyn.connections.supabase
 import edu.virginia.cs4720.caravyn.ui.theme.CaravynTheme
+import io.github.jan.supabase.auth.handleDeeplinks
+import okhttp3.internal.platform.PlatformRegistry.applicationContext
 
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        ThemeSettings.init(applicationContext)
+        supabase.handleDeeplinks(intent)
         enableEdgeToEdge()
         setContent {
-            CaravynTheme {
+            val mode by ThemeSettings.mode.collectAsStateWithLifecycle()
+            val darkTheme = when (mode) {
+                ThemeMode.SYSTEM -> isSystemInDarkTheme()
+                ThemeMode.LIGHT -> false
+                ThemeMode.DARK -> true
+            }
+
+            CaravynTheme(darkTheme = darkTheme) {
                 CaravynApp()
             }
         }
+    }
+    //for return from google sign in
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        supabase.handleDeeplinks(intent)
     }
 }
 
 @PreviewScreenSizes
 @Composable
 fun CaravynApp() {
-    var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.HOME) }
-
-    NavigationSuiteScaffold(
-        navigationSuiteItems = {
-            AppDestinations.entries.forEach {
-                item(
-                    icon = {
-                        Icon(
-                            painterResource(it.icon),
-                            contentDescription = it.label
-                        )
-                    },
-                    label = { Text(it.label) },
-                    selected = it == currentDestination,
-                    onClick = { currentDestination = it }
-                )
-            }
-        }
-    ) {
-        Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-            Greeting(
-                name = "Android",
-                modifier = Modifier.padding(innerPadding)
-            )
-        }
+    Surface(Modifier.fillMaxSize().safeDrawingPadding()) {
+        AppAuthCheck(SessionManager(applicationContext))
     }
 }
 
-enum class AppDestinations(
-    val label: String,
-    val icon: Int,
-) {
-    HOME("Home", R.drawable.ic_home),
-    FAVORITES("Favorites", R.drawable.ic_favorite),
-    PROFILE("Profile", R.drawable.ic_account_box),
-}
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    CaravynTheme {
-        Greeting("Android")
-    }
-}

@@ -39,3 +39,4 @@ google-services.json
 **/.idea/
 **/.kotlin/
 **/local.properties
+Caravyn/app/src/main/res/values/mapbox_access_token.xml
